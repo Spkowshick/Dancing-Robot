@@ -1,0 +1,226 @@
+body {
+    background: linear-gradient(135deg, #f8ffae 0%, #43c6ac 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    height: 100vh;
+    margin: 0;
+}
+
+.title, .subtitle {
+    position: absolute;
+    text-align: center;
+    width: 100%;
+    font-family: Arial, sans-serif;
+}
+.title { top: 20px; }
+.subtitle { top: 60px; }
+
+.robot {
+    position: relative;
+    width: 160px;
+    height: 260px;
+    cursor: pointer;
+    transition: box-shadow 0.3s;
+    box-shadow: 0 8px 32px rgba(60, 60, 60, 0.2);
+}
+
+/* Head */
+.head {
+    position: absolute;
+    top: 0;
+    left: 30px;
+    width: 100px;
+    height: 80px;
+    background: linear-gradient(135deg, #f7971e 0%, #ffd200 100%);
+    border-radius: 40px 40px 60px 60px / 50px 50px 80px 80px;
+    border: 4px solid #333;
+    z-index: 2;
+}
+
+/* Eyes */
+.eye {
+    position: absolute;
+    top: 30px;
+    width: 18px;
+    height: 18px;
+    background: radial-gradient(circle at 7px 7px, #fff 60%, #333 100%);
+    border-radius: 50%;
+    border: 2px solid #333;
+}
+.eye.left { left: 20px; }
+.eye.right { left: 60px; }
+
+/* Mouth */
+.mouth {
+    position: absolute;
+    top: 60px;
+    left: 32px;
+    width: 36px;
+    height: 10px;
+    border-radius: 0 0 10px 10px;
+    background: linear-gradient(90deg, #ff6a00 0%, #ee0979 100%);
+    border: 2px solid #333;
+}
+
+/* Antenna */
+.antenna {
+    position: absolute;
+    top: -20px;
+    left: 85px;
+    width: 4px;
+    height: 24px;
+    background: linear-gradient(180deg, #43cea2 0%, #185a9d 100%);
+    border-radius: 2px;
+}
+.antenna-tip {
+    position: absolute;
+    top: -28px;
+    left: 79px;
+    width: 12px;
+    height: 12px;
+    background: radial-gradient(circle, #fff 60%, #43cea2 100%);
+    border-radius: 50%;
+    border: 2px solid #333;
+}
+
+/* Body */
+.body {
+    position: absolute;
+    top: 80px;
+    left: 20px;
+    width: 120px;
+    height: 110px;
+    background: linear-gradient(135deg, #43cea2 0%, #185a9d 100%);
+    border-radius: 60px 60px 80px 80px / 80px 80px 100px 100px;
+    border: 4px solid #333;
+    z-index: 1;
+}
+
+/* Buttons */
+.button {
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 2px solid #333;
+    background: linear-gradient(135deg, #ee0979 0%, #ff6a00 100%);
+}
+.button.one { top: 110px; left: 40px; }
+.button.two { top: 110px; left: 70px; }
+.button.three { top: 110px; left: 100px; }
+
+/* Arms */
+.arm {
+    position: absolute;
+    top: 100px;
+    width: 30px;
+    height: 90px;
+    background: linear-gradient(135deg, #f7971e 0%, #ffd200 100%);
+    border-radius: 20px;
+    border: 4px solid #333;
+    z-index: 0;
+}
+.arm.left { left: -30px; }
+.arm.right { left: 160px; }
+
+/* Hands */
+.hand {
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    background: linear-gradient(135deg, #43cea2 0%, #185a9d 100%);
+    border-radius: 50%;
+    border: 3px solid #333;
+    top: 180px;
+}
+.hand.left { left: -36px; }
+.hand.right { left: 172px; }
+
+/* Legs */
+.leg {
+    position: absolute;
+    top: 190px;
+    width: 28px;
+    height: 60px;
+    background: linear-gradient(135deg, #ee0979 0%, #ff6a00 100%);
+    border-radius: 20px;
+    border: 4px solid #333;
+    z-index: 0;
+}
+.leg.left { left: 38px; }
+.leg.right { left: 94px; }
+
+/* Feet */
+.foot {
+    position: absolute;
+    width: 32px;
+    height: 18px;
+    background: linear-gradient(135deg, #43cea2 0%, #185a9d 100%);
+    border-radius: 10px 10px 20px 20px;
+    border: 3px solid #333;
+    top: 245px;
+}
+.foot.left { left: 34px; }
+.foot.right { left: 90px; }
+
+/* Dancing Animations */
+.dance-active .head { animation: head-dance 0.6s infinite alternate; }
+.dance-active .antenna,
+.dance-active .antenna-tip { animation: antenna-dance 0.4s infinite alternate; }
+.dance-active .body { animation: body-dance 0.7s infinite alternate; }
+.dance-active .arm.left { animation: arm-left-dance 0.5s infinite alternate; }
+.dance-active .arm.right { animation: arm-right-dance 0.5s infinite alternate; }
+.dance-active .hand.left { animation: hand-left-dance 0.5s infinite alternate; }
+.dance-active .hand.right { animation: hand-right-dance 0.5s infinite alternate; }
+.dance-active .leg.left { animation: leg-left-dance 0.6s infinite alternate; }
+.dance-active .leg.right { animation: leg-right-dance 0.6s infinite alternate; }
+.dance-active .foot.left { animation: foot-left-dance 0.6s infinite alternate; }
+.dance-active .foot.right { animation: foot-right-dance 0.6s infinite alternate; }
+
+/* Keyframes */
+@keyframes head-dance {
+    0% { transform: rotate(-8deg) translateY(0); }
+    100% { transform: rotate(8deg) translateY(-8px); }
+}
+@keyframes antenna-dance {
+    0% { transform: rotate(-15deg) scaleY(1); }
+    100% { transform: rotate(15deg) scaleY(1.2); }
+}
+@keyframes body-dance {
+    0% { transform: scale(1) translateY(0); }
+    100% { transform: scale(1.08) translateY(-10px); }
+}
+@keyframes arm-left-dance {
+    0% { transform: rotate(-30deg) translateY(0); }
+    100% { transform: rotate(-10deg) translateY(-12px); }
+}
+@keyframes arm-right-dance {
+    0% { transform: rotate(30deg) translateY(0); }
+    100% { transform: rotate(10deg) translateY(-12px); }
+}
+@keyframes hand-left-dance {
+    0% { transform: rotate(-20deg) scale(1); }
+    100% { transform: rotate(20deg) scale(1.2); }
+}
+@keyframes hand-right-dance {
+    0% { transform: rotate(20deg) scale(1); }
+    100% { transform: rotate(-20deg) scale(1.2); }
+}
+@keyframes leg-left-dance {
+    0% { transform: rotate(-10deg) translateY(0); }
+    100% { transform: rotate(10deg) translateY(10px); }
+}
+@keyframes leg-right-dance {
+    0% { transform: rotate(10deg) translateY(0); }
+    100% { transform: rotate(-10deg) translateY(10px); }
+}
+@keyframes foot-left-dance {
+    0% { transform: scaleX(1) translateY(0); }
+    100% { transform: scaleX(1.2) translateY(5px); }
+}
+@keyframes foot-right-dance {
+    0% { transform: scaleX(1) translateY(0); }
+    100% { transform: scaleX(1.2) translateY(5px); }
+}
